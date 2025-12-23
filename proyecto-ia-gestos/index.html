@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Piano Gestual IA</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- MediaPipe -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/control_utils/control_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <header>
+        <h1>Piano Gestual con IA</h1>
+        <p>Controla el piano con tus manos en tiempo real</p>
+    </header>
+
+    <main>
+        <!-- Cámara centrada con piano superpuesto -->
+        <div class="camera-container">
+            <div class="camera-preview">
+                <video class="input_video" autoplay muted playsinline></video>
+                <canvas class="output_canvas" width="640" height="480"></canvas>
+                <div id="piano-overlay" class="piano-overlay"></div>
+            </div>
+        </div>
+
+        <!-- Información simple y elegante -->
+        <div class="info-panel">
+            <div class="info-card">
+                <h3>Gesto</h3>
+                <p id="gesture-output">Ninguno</p>
+            </div>
+            <div class="info-card">
+                <h3>Nota</h3>
+                <p id="action-output">Ninguna</p>
+            </div>
+            <div class="info-card">
+                <h3>Acorde</h3>
+                <p id="chord-output">Ninguno</p>
+            </div>
+            <div class="info-card">
+                <h3>Precisión</h3>
+                <p id="metrics-output">—</p>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>Desarrollado con MediaPipe • 2025</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
